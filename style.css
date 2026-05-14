@@ -1,0 +1,196 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0f0f10;
+  --panel: #18181b;
+  --input: #232326;
+  --border: #2a2a2e;
+  --text: #e4e4e7;
+  --dim: #71717a;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.15);
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  font-size: 14px;
+}
+
+/* Sidebar */
+aside {
+  width: 280px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top h1 { font-size: 1.1rem; }
+.top > div { display: flex; gap: 6px; }
+
+input, button, textarea {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+
+input, textarea {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+input:focus, textarea:focus { border-color: var(--accent); }
+
+button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--dim);
+}
+
+button:hover { color: var(--accent); border-color: var(--accent); }
+
+#btn-nueva, #btn-cerrar {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 18px;
+  border: none;
+}
+
+#btn-nueva {
+  background: var(--accent);
+  color: white;
+}
+#btn-nueva:hover { opacity: 0.85; color: white; }
+
+#btn-cerrar {
+  background: var(--input);
+  color: var(--dim);
+}
+#btn-cerrar:hover { color: var(--text); }
+
+/* Tags y notas en sidebar */
+#lista-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag, .tag-mini {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--input);
+  color: var(--dim);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tag.activo, .tag-mini {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-toggle { background: transparent; font-style: italic; }
+
+#lista-notas {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nota-item {
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.nota-item:hover, .nota-item.activa { background: var(--input); }
+.nota-titulo { font-weight: 500; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nota-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag-mini { font-size: 10px; cursor: default; }
+
+.vacio { color: var(--dim); padding: 12px; text-align: center; }
+
+/* Editor */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#input-titulo {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+#input-tags { width: 220px; }
+
+#editor, #preview {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+#editor {
+  background: var(--bg);
+  border: none;
+  border-radius: 0;
+  font-family: ui-monospace, monospace;
+  resize: none;
+}
+
+/* Modos */
+.modo-lectura #input-titulo,
+.modo-lectura #input-tags { pointer-events: none; }
+
+.modo-lectura #input-tags { background: transparent; border-color: transparent; }
+
+.modo-vacio header,
+.modo-vacio #editor,
+.modo-vacio #preview { display: none; }
+
+#placeholder-vacio {
+  display: none;
+  margin: auto;
+  color: var(--dim);
+  font-size: 14px;
+}
+.modo-vacio #placeholder-vacio { display: block; }
+
+.modo-lectura #editor { display: none; }
+.modo-escritura #preview { display: none; }
+
+/* Markdown render */
+#preview h1, #preview h2, #preview h3 { margin: 1em 0 0.4em; }
+#preview h1 { font-size: 1.5rem; }
+#preview h2 { font-size: 1.2rem; }
+#preview p, #preview ul, #preview ol { margin-bottom: 0.8em; }
+#preview ul, #preview ol { padding-left: 22px; }
+#preview code { background: var(--input); padding: 2px 6px; border-radius: 4px; color: var(--accent); font-family: ui-monospace, monospace; font-size: 0.9em; }
+#preview pre { background: var(--panel); padding: 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 0.8em; }
+#preview pre code { background: none; padding: 0; color: var(--text); }
+#preview blockquote { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--dim); margin-bottom: 0.8em; }
+#preview a { color: var(--accent); }
