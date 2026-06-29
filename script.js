@@ -238,4 +238,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   notaActivaId = null;
   render();
+
+  window.addEventListener("beforeunload", () => {
+  if (!notaActivaId) return;
+
+  const titulo = document.getElementById("input-titulo").value;
+  const tagsRaw = document.getElementById("input-tags").value;
+  const contenido = document.getElementById("editor").value;
+
+  const tags = tagsRaw
+    .split(",")
+    .map(t => t.trim())
+    .filter(Boolean);
+
+  actualizarNota(notaActivaId, {
+    title: titulo,
+    content: contenido,
+    tags
+  });
+});
 });
